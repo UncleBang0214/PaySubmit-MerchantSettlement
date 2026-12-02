@@ -156,7 +156,7 @@ pub(crate) fn execute(params: Value, settings: &SettingsStore) -> Result<Value, 
     let prepared = prepare_request(definition, &payload, &credentials)?;
     let client = ClientBuilder::new()
         .timeout(Duration::from_secs(params.timeout_seconds))
-        .user_agent("PaySubmit/0.1")
+        .user_agent("PaySubmit-MerchantSettlement/0.1")
         .build()
         .map_err(|error| format!("创建接口调试 HTTP 客户端失败：{error}"))?;
 

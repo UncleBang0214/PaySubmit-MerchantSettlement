@@ -12,7 +12,7 @@ const emit = defineEmits<{ agree: []; refuse: [] }>();
       </span>
       <h1 id="consent-title">开源与隐私声明</h1>
       <p class="consent-lead">
-        PaySubmit（支付提交工具）是一款以 <strong>Apache-2.0</strong>
+        PaySubmit-MerchantSettlement（合利宝结算提交工具）是一款以 <strong>Apache-2.0</strong>
         许可证开源发布的纯本地支付接口提交工具，全部源代码公开可查、可独立审计。
       </p>
       <p class="consent-repo">

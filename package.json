@@ -1,5 +1,5 @@
 {
-  "name": "paysubmit",
+  "name": "paysubmit-merchant-settlement",
   "private": true,
   "version": "0.1.1",
   "type": "module",

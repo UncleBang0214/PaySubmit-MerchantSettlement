@@ -1,4 +1,4 @@
-# PaySubmit · 支付提交工具
+# PaySubmit-MerchantSettlement · 合利宝结算提交工具
 
 [![CI](https://github.com/UncleBang0214/PaySubmit/actions/workflows/ci.yml/badge.svg?branch=Rust)](https://github.com/UncleBang0214/PaySubmit/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](./LICENSE)
@@ -38,7 +38,7 @@
 
 ## 下载
 
-从 [Releases](https://github.com/UncleBang0214/PaySubmit/releases) 下载最新安装包（`PaySubmit_<版本>_x64-setup.exe`）。
+从 [Releases](https://github.com/UncleBang0214/PaySubmit/releases) 下载最新安装包（`合利宝结算提交工具_<版本>_x64-setup.exe`）。
 
 ## 技术栈
 
@@ -87,7 +87,7 @@ npm run tauri:build    # 打 NSIS 安装包
 
 ## English
 
-PaySubmit is a **local-only** desktop tool for submitting payment API requests on Windows. You fill in your own merchant number and signing keys; the app assembles, signs, and encrypts the request per the selected channel protocol, submits it to the endpoint you specify, and displays the raw response. Keys are stored **only on your machine** (Windows DPAPI) and are never displayed in plaintext.
+PaySubmit-MerchantSettlement is a **local-only** desktop tool for submitting settlement API requests on Windows. You fill in your own merchant number and signing keys; the app assembles, signs, and encrypts the request per the selected channel protocol, submits it to the endpoint you specify, and displays the raw response. Keys are stored **only on your machine** (Windows DPAPI) and are never displayed in plaintext.
 
 **This project has no affiliation, endorsement, or partnership with any payment institution, and does not provide payment services.** Submitting a request may cause **real fund movement**; all outcomes and compliance responsibilities rest with the operator. See [DISCLAIMER.md](./DISCLAIMER.md).
 

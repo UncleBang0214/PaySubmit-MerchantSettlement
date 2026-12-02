@@ -2,7 +2,7 @@
 
 ## 中文
 
-本软件（PaySubmit / 支付提交工具）为**本地技术工具**，仅将用户自行填写的请求参数提交至用户自行指定的支付接口，并展示其返回内容。
+本软件（PaySubmit-MerchantSettlement / 合利宝结算提交工具）为**本地技术工具**，仅将用户自行填写的请求参数提交至用户自行指定的支付接口，并展示其返回内容。
 
 1. 本软件**不提供任何支付服务**，不参与收款、付款、清算、结算或资金归集。
 2. 本软件与任何支付机构**无隶属、代言或合作关系**，未获授权使用其商标。
@@ -13,7 +13,7 @@
 
 ## English
 
-PaySubmit is a **local technical tool**. It only submits request parameters that the user explicitly fills in to a payment endpoint the user explicitly specifies, and displays the returned content.
+PaySubmit-MerchantSettlement is a **local technical tool**. It only submits request parameters that the user explicitly fills in to a payment endpoint the user explicitly specifies, and displays the returned content.
 
 1. This software **does not provide any payment service** and is not involved in collection, payout, clearing, settlement, or fund pooling.
 2. This software has **no affiliation, endorsement, or partnership** with any payment institution and uses no authorized trademarks.

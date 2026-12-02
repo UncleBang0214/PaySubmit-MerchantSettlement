@@ -2,13 +2,6 @@ import type { ModuleDefinition } from "./types";
 
 export const MODULES: ModuleDefinition[] = [
   {
-    key: "modify",
-    label: "变更结算信息",
-    description: "修改子商户的结算卡与结算配置",
-    group: "workspace",
-    icon: "edit",
-  },
-  {
     key: "balance",
     label: "余额查询",
     description: "输入商户编号，查询账户余额",

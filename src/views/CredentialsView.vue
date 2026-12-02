@@ -190,7 +190,7 @@ async function openConfigDir() {
           :disabled="busy || loading"
           placeholder="请输入平台商商户编号（C 开头）"
         />
-        <span class="key-hint">变更结算信息等底层商户接口的调用身份与签名使用</span>
+        <span class="key-hint">发起结算等底层商户接口的调用身份与签名使用</span>
       </div>
 
       <div

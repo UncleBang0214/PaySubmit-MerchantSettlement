@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "支付提交工具",
+  "productName": "合利宝结算提交工具",
   "version": "0.1.1",
-  "identifier": "com.paysubmit.app",
+  "identifier": "com.paysubmit.merchantsettlement",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://localhost:1420",
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "支付提交工具",
+        "title": "合利宝结算提交工具",
         "width": 1200,
         "height": 750,
         "minWidth": 1000,

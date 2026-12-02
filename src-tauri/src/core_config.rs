@@ -1,5 +1,5 @@
 #![allow(dead_code)]
-// 编译期默认凭据全部为空：PaySubmit不内置任何商户编号或密钥，
+// 编译期默认凭据全部为空：PaySubmit-MerchantSettlement不内置任何商户编号或密钥，
 // 所有凭据只能由用户在本机界面填写并加密保存。此文件不含任何真实密钥。
 
 pub(crate) const API_CUSTOMER_NUMBER: &str = "";
@@ -48,9 +48,6 @@ pub(crate) const API_BALANCE_ENDPOINT: &str =
     "https://pay.trx.helipay.com/trx/merchant/interface.action";
 pub(crate) const API_SETTLEMENT_ENDPOINT: &str =
     "https://transfer.trx.helipay.com/trx/transfer/interface.action";
-// 商户入驻-变更结算信息（multipart 上传）
-pub(crate) const API_MERCHANT_ENTRY_UPLOAD_ENDPOINT: &str =
-    "https://entry.trx.helipay.com/trx/merchantEntry/upload.action";
 
 /// 按内置接口 ID 返回固定请求地址；未知接口返回 None，回退到接口目录中的地址。
 pub(crate) fn builtin_endpoint(api_id: &str) -> Option<&'static str> {
