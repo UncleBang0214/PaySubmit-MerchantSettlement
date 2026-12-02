@@ -145,7 +145,7 @@ async function extractKeys() {
     });
     if (result.private_key_base64) drafts.sm2_private_key = result.private_key_base64;
     if (result.public_key_base64) drafts.sm2_public_key = result.public_key_base64;
-    notify("证书已读取，请点击保存密钥");
+    notify("证书已读取，请点击保存配置");
     password.value = "";
     showCert.value = false;
   } catch (error) {
@@ -270,12 +270,12 @@ async function openConfigDir() {
     </div>
 
     <footer class="surface-footer">
-      <span class="settings-status">{{ saving ? "正在保存" : "密钥留空表示不修改" }}</span>
+      <span v-if="saving" class="settings-status">正在保存</span>
       <button type="button" class="btn ghost" :disabled="busy" @click="openConfigDir">
         <FolderOpen :size="15" />打开配置目录
       </button>
       <button type="button" class="btn primary" :disabled="busy || loading" @click="save">
-        <LoaderCircle v-if="busy" :size="15" class="spin" /><Save v-else :size="15" />保存密钥
+        <LoaderCircle v-if="busy" :size="15" class="spin" /><Save v-else :size="15" />保存配置
       </button>
     </footer>
   </div>
