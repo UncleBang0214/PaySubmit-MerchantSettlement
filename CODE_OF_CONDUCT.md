@@ -32,7 +32,7 @@
 
 ## 举报与处理
 
-如遇骚扰或不当行为，请通过 [GitHub Security Advisories](https://github.com/UncleBang0214/PaySubmit/security/advisories/new) 或仓库维护者的公开联系方式私下联系维护团队。所有举报都会被及时、公正地审查与处理，并尊重举报者的隐私。
+如遇骚扰或不当行为，请通过 [GitHub Security Advisories](https://github.com/UncleBang0214/PaySubmit-MerchantSettlement/security/advisories/new) 或仓库维护者的公开联系方式私下联系维护团队。所有举报都会被及时、公正地审查与处理，并尊重举报者的隐私。
 
 ## 出处
 

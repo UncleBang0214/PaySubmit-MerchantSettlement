@@ -1,6 +1,6 @@
 # 贡献指南 / Contributing
 
-感谢你愿意为 PaySubmit 做出贡献。
+感谢你愿意为 PaySubmit-MerchantSettlement 做出贡献。
 
 ## 提交前
 

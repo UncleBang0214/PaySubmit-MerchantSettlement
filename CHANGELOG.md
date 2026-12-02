@@ -47,5 +47,5 @@
 - 提交请求强制 TLS 证书校验，不提供“忽略证书”开关。
 - 不自动重试会再次产生资金变动的请求。
 
-[未发布]: https://github.com/UncleBang0214/PaySubmit/compare/v0.1.0...Rust
-[0.1.0]: https://github.com/UncleBang0214/PaySubmit/releases/tag/v0.1.0
+[未发布]: https://github.com/UncleBang0214/PaySubmit-MerchantSettlement/compare/v0.1.0...Rust
+[0.1.0]: https://github.com/UncleBang0214/PaySubmit-MerchantSettlement/releases/tag/v0.1.0

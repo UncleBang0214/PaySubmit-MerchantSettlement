@@ -17,7 +17,7 @@ const emit = defineEmits<{ agree: []; refuse: [] }>();
       </p>
       <p class="consent-repo">
         <span class="consent-repo-label">开源地址</span>
-        <code>https://github.com/UncleBang0214/PaySubmit</code>
+        <code>https://github.com/UncleBang0214/PaySubmit-MerchantSettlement</code>
       </p>
       <ul class="consent-points">
         <li>

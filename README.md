@@ -1,9 +1,9 @@
 # PaySubmit-MerchantSettlement · 合利宝结算提交工具
 
-[![CI](https://github.com/UncleBang0214/PaySubmit/actions/workflows/ci.yml/badge.svg?branch=Rust)](https://github.com/UncleBang0214/PaySubmit/actions/workflows/ci.yml)
+[![CI](https://github.com/UncleBang0214/PaySubmit-MerchantSettlement/actions/workflows/ci.yml/badge.svg?branch=Rust)](https://github.com/UncleBang0214/PaySubmit-MerchantSettlement/actions/workflows/ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](./LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D4.svg)](#系统要求)
-[![Version](https://img.shields.io/github/v/release/UncleBang0214/PaySubmit?include_prereleases&sort=semver)](https://github.com/UncleBang0214/PaySubmit/releases)
+[![Version](https://img.shields.io/github/v/release/UncleBang0214/PaySubmit-MerchantSettlement?include_prereleases&sort=semver)](https://github.com/UncleBang0214/PaySubmit-MerchantSettlement/releases)
 
 > 一个**纯本地**的支付接口请求工具：用户自己填写商编与签名密钥，软件只把请求原样提交到你指定的支付接口，并展示原始响应。
 >
@@ -38,7 +38,7 @@
 
 ## 下载
 
-从 [Releases](https://github.com/UncleBang0214/PaySubmit/releases) 下载最新安装包（`合利宝结算提交工具_<版本>_x64-setup.exe`）。
+从 [Releases](https://github.com/UncleBang0214/PaySubmit-MerchantSettlement/releases) 下载最新安装包（`合利宝结算提交工具_<版本>_x64-setup.exe`）。
 
 ## 技术栈
 
