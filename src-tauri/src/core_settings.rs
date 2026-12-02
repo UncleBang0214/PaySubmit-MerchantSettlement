@@ -17,6 +17,8 @@ use std::{
 use zeroize::{Zeroize, Zeroizing};
 
 const SCHEMA_VERSION: u64 = 3;
+// All schemas use this project namespace; changing it requires reconfiguring saved keys.
+const DPAPI_ENTROPY_NAMESPACE: &str = "PaySubmit-MerchantSettlement";
 const DOMAINS: [&str; 2] = ["domestic", "cross_border"];
 const SETTINGS_FILE: &str = "user_settings.json";
 const LOCK_FILE: &str = ".user_settings.lock";
@@ -1051,7 +1053,7 @@ fn decrypt_scope(disk: DiskScope, scope: &str) -> Result<UserApiCredentials, Str
 
 fn v2_api_entropy(domain: &str, scope: &str, combo: &str, field: Field) -> Vec<u8> {
     format!(
-        "PaySubmit.user-settings.v2.api\0{domain}\0{scope}\0{combo}\0{}",
+        "{DPAPI_ENTROPY_NAMESPACE}.user-settings.v2.api\0{domain}\0{scope}\0{combo}\0{}",
         field.name()
     )
     .into_bytes()
@@ -1059,7 +1061,7 @@ fn v2_api_entropy(domain: &str, scope: &str, combo: &str, field: Field) -> Vec<u
 
 fn v3_product_entropy(product: &str, combo: &str, field: Field) -> Vec<u8> {
     format!(
-        "PaySubmit.user-settings.v3.api\0product\0{product}\0{combo}\0{}",
+        "{DPAPI_ENTROPY_NAMESPACE}.user-settings.v3.api\0product\0{product}\0{combo}\0{}",
         field.name()
     )
     .into_bytes()
@@ -1067,7 +1069,7 @@ fn v3_product_entropy(product: &str, combo: &str, field: Field) -> Vec<u8> {
 
 fn v3_sm_domain_entropy(domain: &str, field: Field) -> Vec<u8> {
     format!(
-        "PaySubmit.user-settings.v3.api\0sm_domain\0{domain}\0sm\0{}",
+        "{DPAPI_ENTROPY_NAMESPACE}.user-settings.v3.api\0sm_domain\0{domain}\0sm\0{}",
         field.name()
     )
     .into_bytes()
@@ -1187,7 +1189,11 @@ where
 fn entropy(scope: &str, field: Field) -> Vec<u8> {
     // Bind ciphertext to its schema, exact scope, and field. A ciphertext cannot
     // be transplanted from an RSA private key to a public key or another scope.
-    format!("PaySubmit.user-settings.v1\0{scope}\0{}", field.name()).into_bytes()
+    format!(
+        "{DPAPI_ENTROPY_NAMESPACE}.user-settings.v1\0{scope}\0{}",
+        field.name()
+    )
+    .into_bytes()
 }
 
 fn persist_settings(directory: &Path, settings: &Settings) -> Result<(), String> {
@@ -1445,7 +1451,7 @@ mod dpapi {
         };
         if result == 0 || output.0.pbData.is_null() || output.0.cbData == 0 {
             return Err(if decrypt {
-                "用户配置DPAPI解密失败：文件损坏或不属于当前Windows用户，未重置原文件".to_owned()
+                "用户配置DPAPI解密失败：加密上下文不匹配、文件损坏或Windows用户不同。请打开配置目录，将原配置文件移至备份目录后重新保存配置，原文件未修改".to_owned()
             } else {
                 "用户配置DPAPI加密失败，原配置未修改".to_owned()
             });
@@ -1472,6 +1478,41 @@ mod dpapi {
 #[cfg(all(test, windows))]
 mod tests {
     use super::*;
+
+    #[test]
+    fn isolates_all_dpapi_schemas_from_legacy_project() {
+        let contexts: [(Vec<u8>, &[u8]); 4] = [
+            (
+                entropy("global", Field::Md5Key),
+                b"PaySubmit.user-settings.v1\0global\0md5_key",
+            ),
+            (
+                v2_api_entropy("domestic", "global", "des_md5", Field::Md5Key),
+                b"PaySubmit.user-settings.v2.api\0domestic\0global\0des_md5\0md5_key",
+            ),
+            (
+                v3_product_entropy("PublicProduct", "des_md5", Field::Md5Key),
+                b"PaySubmit.user-settings.v3.api\0product\0PublicProduct\0des_md5\0md5_key",
+            ),
+            (
+                v3_sm_domain_entropy("domestic", Field::Sm2PrivateKey),
+                b"PaySubmit.user-settings.v3.api\0sm_domain\0domestic\0sm\0sm2_private_key",
+            ),
+        ];
+        let fixture: &[u8] = b"SYNTHETIC-SECRET";
+        for (current_entropy, previous_entropy) in contexts {
+            assert!(current_entropy.starts_with(b"PaySubmit-MerchantSettlement.user-settings."));
+            let encrypted: Zeroizing<Vec<u8>> = dpapi::protect(fixture, &current_entropy).unwrap();
+            let decrypted: Zeroizing<Vec<u8>> =
+                dpapi::unprotect(&encrypted, &current_entropy).unwrap();
+            assert_eq!(decrypted.as_slice(), fixture);
+            assert!(dpapi::unprotect(&encrypted, previous_entropy).is_err());
+
+            let previous_encrypted: Zeroizing<Vec<u8>> =
+                dpapi::protect(fixture, previous_entropy).unwrap();
+            assert!(dpapi::unprotect(&previous_encrypted, &current_entropy).is_err());
+        }
+    }
 
     fn test_directory() -> tempfile::TempDir {
         tempfile::Builder::new()

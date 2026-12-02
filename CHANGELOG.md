@@ -7,6 +7,11 @@
 ### 调整
 
 - 项目名称调整为 PaySubmit-MerchantSettlement，软件名称调整为「合利宝结算提交工具」。
+- DPAPI各版本加密上下文统一改用`PaySubmit-MerchantSettlement`，旧名称保存的密钥需重新配置，解密失败时提供备份与重新配置指引。
+
+### 修复
+
+- 参照ECheck安装器，将侧栏logo改为缩小居中并留白，补齐安装页与卸载页顶部图片，避免logo被纵向拉伸。
 
 ### 移除
 

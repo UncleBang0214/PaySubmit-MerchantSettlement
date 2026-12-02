@@ -71,6 +71,7 @@ npm run tauri:build    # 打 NSIS 安装包
 ## 安全约定
 
 - 密钥只存本机，使用 Windows DPAPI 加密，换机失效。
+- DPAPI加密上下文统一使用`PaySubmit-MerchantSettlement`；旧`PaySubmit`版本的密钥配置需要重新填写。若加载旧配置时报解密错误，请点击「打开配置目录」，将原配置文件移至备份目录后重新保存配置。
 - 接口只允许严格 TLS，禁止关闭证书校验。
 - 开源代码里绝不包含任何真实商编或密钥，请勿向仓库提交配置文件。
 - 发现安全问题请走 [SECURITY.md](./SECURITY.md) 的私密渠道，勿公开 Issue。
