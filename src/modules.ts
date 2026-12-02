@@ -18,7 +18,7 @@ export const MODULES: ModuleDefinition[] = [
   {
     key: "credentials",
     label: "设置",
-    description: "平台商编号与国密密钥，仅存本机",
+    description: "MD5与SM2密钥，仅存本机",
     group: "workspace",
     icon: "certificate",
   },
