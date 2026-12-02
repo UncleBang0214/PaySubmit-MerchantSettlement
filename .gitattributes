@@ -20,6 +20,7 @@
 *.gif   binary
 *.webp  binary
 *.ico   binary
+*.bmp   binary
 *.exe   binary
 *.dll   binary
 *.msi   binary
