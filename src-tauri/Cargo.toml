@@ -2,7 +2,7 @@
 name = "paysubmit-merchant-settlement"
 version = "0.1.1"
 description = "PaySubmit-MerchantSettlement - local settlement request submitter"
-authors = ["PaySubmit"]
+authors = ["PaySubmit-MerchantSettlement"]
 edition = "2021"
 
 [lib]
